@@ -1,52 +1,95 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    MediaEvent: 
-      $ref: "https://smart-data-models.github.io/dataModel.Multimedia/MediaEvent/model.yaml#/MediaEvent"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Multimedia/MediaEvent/swagger.yaml
 info:
-  description:  |
-    Base for all events raised by elements in the media server
   title: MediaEvent
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - MediaEvent
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Multimedia/MediaEvent/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Multimedia/MediaEvent/examples/example-normalized.jsonld"
+  description: Base for all events raised by elements in the media server
+  version: 0.0.2
+externalDocs:
+  description: MediaEvent data model
+  url: https://github.com/smart-data-models/dataModel.Multimedia/tree/master/MediaEvent
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getMediaEventEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - MediaEvent
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/MediaEvent'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Multimedia/MediaEvent/examples/example.jsonld'
+                  value:
+                  - id: mediaEvent_1509702324600
+                    type: MediaEvent
+                    dateCreated: '2017-11-03T10:45:23Z'
+                    eventType: plate-detected
+                    mediaSource:
+                      name: 03ea110c-0ab2-4b19-8618-57f474721c86_kurento.MediaPipeline/28e4ae84-4e96-43bb-a812-538f7950b75f_platedetector.PlateDetectorFilter
+                      creationTime: '2017-11-03T10:45:19Z'
+                      sendTagsInEvents: false
+                      parent:
+                        name: 03ea110c-0ab2-4b19-8618-57f474721c86_kurento.MediaPipeline
+                        creationTime: '2017-11-03T10:45:19Z'
+                        sendTagsInEvents: false
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Multimedia/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Multimedia/MediaEvent/examples/example-normalized.jsonld'
+                  value:
+                  - id: mediaEvent_1509702324600
+                    type: MediaEvent
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2017-11-03T10:45:23Z'
+                    eventType:
+                      type: Property
+                      value: plate-detected
+                    mediaSource:
+                      type: Property
+                      value:
+                        name: 03ea110c-0ab2-4b19-8618-57f474721c86_kurento.MediaPipeline/28e4ae84-4e96-43bb-a812-538f7950b75f_platedetector.PlateDetectorFilter
+                        creationTime: '2017-11-03T10:45:19Z'
+                        sendTagsInEvents: false
+                        parent:
+                          name: 03ea110c-0ab2-4b19-8618-57f474721c86_kurento.MediaPipeline
+                          creationTime: '2017-11-03T10:45:19Z'
+                          sendTagsInEvents: false
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Multimedia/master/context.jsonld
+components:
+  schemas:
+    MediaEvent:
+      $ref: https://smart-data-models.github.io/dataModel.Multimedia/MediaEvent/model.yaml#/MediaEvent
